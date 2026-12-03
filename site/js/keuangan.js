@@ -105,7 +105,7 @@
     chartTitle.textContent = 'Grafik pengeluaran per kategori';
     donut.append(chartTitle);
     /* Base ring and hole take theme colours so the chart is not a cream disc in dark mode. */
-    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 48, fill: 'var(--tint)' }));
+    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 48, fill: 'var(--border)' }));
     if (entries.length === 1) {
       /* A single category is 100% of the ring: one arc cannot span a full turn, so draw it as a circle. */
       const full = svgNode('circle', { cx: 60, cy: 60, r: 48, fill: COLORS[entries[0][0]] });

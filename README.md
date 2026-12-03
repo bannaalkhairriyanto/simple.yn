@@ -13,6 +13,16 @@ Simple.yn tetap memakai tampilan dan alat yang sama, tetapi sekarang memiliki ot
 
 Catatan Money Tracker dan Study Planner tetap disimpan hanya di perangkat pengguna. Tidak disinkronkan atau dikirim ke Supabase.
 
+## Tampilan dan perilaku
+
+- **Tema gelap/terang** menyimpan pilihan di perangkat. Warna teks pada tema gelap dijaga agar tetap terbaca (kontras minimal 4,5:1), termasuk lencana, tab non-aktif, dan cincin grafik donat.
+- **Layar kecil (≤ 920px):** sidebar berubah menjadi baris tautan yang bisa digeser; tautan halaman aktif otomatis digulir ke tampilan. Kartu ringkasan Saldo/Uang masuk/Uang keluar disusun satu kolom.
+- **Layar sedang (921–1120px):** ketiga kartu ringkasan tetap dalam satu baris; angka mengecil mengikuti lebar kartu, tidak terpotong.
+- **Ukuran sentuh:** tombol tema, tombol hapus, kotak centang tugas, tab, dan tautan footer minimal 40px tinggi agar mudah disentuh di ponsel.
+- **Money Tracker:** donat "Pengeluaran per kategori" memakai warna tema (bukan warna krem tetap), total di tengah ditampilkan ringkas (mis. `Rp108 jt`), dan **Saldo** ditampilkan dengan tanda minus bila pengeluaran melebihi pemasukan.
+- **Keluar (logout):** jika token sudah kedaluwarsa, tombol keluar tetap mengarahkan ke beranda dan membersihkan sesi lokal; tidak macet di halaman terkunci.
+- **Tautan pada halaman hukum** (privasi/syarat) memakai ukuran sentuh yang sama dengan footer.
+
 ## Struktur
 
 - `site/` — berkas frontend yang diterbitkan oleh Cloudflare Pages.
