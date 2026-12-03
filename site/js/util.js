@@ -148,8 +148,20 @@
     toastTimer = window.setTimeout(function () { node.classList.remove('show'); }, 2600);
   }
 
-  function emptyState(title, body) {
-    return add(el('div', 'empty'), el('b', '', title), el('span', '', body));
+  function emptyState(title, body, art) {
+    const box = el('div', 'empty' + (art ? ' empty-art' : ''));
+    if (art) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'empty-ill');
+      svg.setAttribute('viewBox', '0 0 120 120');
+      svg.setAttribute('aria-hidden', 'true');
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '/img/icons.svg#' + art);
+      svg.append(use);
+      box.append(svg);
+    }
+    add(box, el('b', '', title), el('span', '', body));
+    return box;
   }
 
   async function fetchJson(url) {

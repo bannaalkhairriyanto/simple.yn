@@ -73,7 +73,7 @@
     });
     const root = document.getElementById('tx-rows');
     if (sorted.length === 0) {
-      root.replaceChildren(U.emptyState('Belum ada catatan keuangan.', 'Tambahkan uang masuk atau pengeluaran pertamamu lewat formulir di atas.'));
+      root.replaceChildren(U.emptyState('Belum ada catatan keuangan.', 'Tambahkan uang masuk atau pengeluaran pertamamu lewat formulir di atas.', 'empty-wallet'));
     } else {
       const rows = sorted.map(function (item) {
         const row = U.el('div', 'tx');
@@ -97,7 +97,7 @@
     const total = entries.reduce(function (sum, pair) { return sum + pair[1]; }, 0);
     const root = document.getElementById('category-content');
     if (!total) {
-      root.replaceChildren(U.emptyState('Belum ada pengeluaran.', 'Grafik kategori muncul setelah kamu menambahkan catatan pengeluaran.'));
+      root.replaceChildren(U.emptyState('Belum ada pengeluaran.', 'Grafik kategori muncul setelah kamu menambahkan catatan pengeluaran.', 'empty-wallet'));
       return;
     }
     const donut = svgNode('svg', { width: 130, height: 130, viewBox: '0 0 120 120', role: 'img' });

@@ -107,7 +107,7 @@
     const root = document.getElementById('task-rows');
     const sorted = tasks.slice().sort(function (a, b) { return a.date.localeCompare(b.date) || a.created - b.created; });
     if (sorted.length === 0) {
-      root.replaceChildren(U.emptyState('Belum ada tugas.', 'Tambahkan tugas dan tenggat pertamamu lewat formulir. Semuanya hanya tersimpan di perangkat ini.'));
+      root.replaceChildren(U.emptyState('Belum ada tugas.', 'Tambahkan tugas dan tenggat pertamamu lewat formulir. Semuanya hanya tersimpan di perangkat ini.', 'empty-planner'));
     } else {
       root.replaceChildren(...sorted.map(taskRow));
     }

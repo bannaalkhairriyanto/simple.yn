@@ -22,6 +22,10 @@ Catatan Money Tracker dan Study Planner tetap disimpan hanya di perangkat penggu
 - **Money Tracker:** donat "Pengeluaran per kategori" memakai warna tema (bukan warna krem tetap), total di tengah ditampilkan ringkas (mis. `Rp108 jt`), dan **Saldo** ditampilkan dengan tanda minus bila pengeluaran melebihi pemasukan.
 - **Keluar (logout):** jika token sudah kedaluwarsa, tombol keluar tetap mengarahkan ke beranda dan membersihkan sesi lokal; tidak macet di halaman terkunci.
 - **Tautan pada halaman hukum** (privasi/syarat) memakai ukuran sentuh yang sama dengan footer.
+- **Ilustrasi** (meja belajar di beranda, dompet dan planner di kondisi kosong) digambar sebagai SVG di `site/img/icons.svg` dan mewarisi warna tema, jadi ikut berubah di tema gelap. Seluruhnya vektor, tanpa gambar raster, tanpa pustaka tambahan (sprite ikon ± 6 KB).
+- **Gulir halus:** bagian "Tiga alat" dan "Cara kerja" muncul perlahan saat digulir (satu `IntersectionObserver` di `theme.js`). Nonaktif bila pengguna memilih *reduce motion* atau JavaScript mati; isi selalu terlihat.
+- **"Cara kerja"** berbentuk garis waktu: horizontal di layar lebar, vertikal di layar sempit.
+- **Kartu ringkasan Money Tracker** memakai tepi "struk" bergerigi; **sidebar** aplikasi memiliki tanda tepi buku catatan di sisi kanannya (hanya layar lebar).
 
 ## Struktur
 

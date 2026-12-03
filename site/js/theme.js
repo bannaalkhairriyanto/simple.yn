@@ -3,6 +3,8 @@
   'use strict';
   const KEY = 'simpleyn.theme';
   const root = document.documentElement;
+  /* Marks that scripts run, so CSS may hide .reveal sections until they animate in. */
+  root.classList.add('js');
 
   function stored() {
     try {
@@ -37,6 +39,28 @@
       const next = dark ? 'light' : 'dark';
       try { localStorage.setItem(KEY, next); } catch (error) { /* storage blocked: still switch for this page */ }
       apply(next);
+    });
+  });
+
+  /* Sections rise once as they scroll into view. Content stays visible when
+     the observer is missing or the user prefers reduced motion. */
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    const show = function (node) { node.classList.add('is-in'); };
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        show(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    items.forEach(function (node) {
+      /* Anything already inside the first viewport is shown immediately. */
+      const box = node.getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.92) show(node);
+      else observer.observe(node);
     });
   });
 }());

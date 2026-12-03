@@ -5,17 +5,11 @@
 .hero p.lead { font-size: 18px; color: var(--muted); max-width: 46ch; margin-bottom: 30px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
 .hero-note { font-size: 13.5px; color: var(--muted); }
-.hero-art { border: 1px solid var(--border); border-radius: var(--r); background: var(--card); padding: 22px; box-shadow: 0 18px 44px -22px var(--shadow-pop); }
-.hero-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
-.hero-row:last-child { border-bottom: none; }
-.hero-ico, .tool-ico { width: 38px; height: 38px; border-radius: 10px; background: var(--primary-tint); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
-.bars { display: flex; align-items: flex-end; gap: 6px; height: 56px; margin-left: auto; }
-.bars i { width: 12px; border-radius: 4px 4px 0 0; background: var(--primary-tint); display: block; }
-.bar-1 { height: 18px; background: #4F6F52 !important; }
-.bar-2 { height: 30px; background: #C9A45C !important; }
-.bar-3 { height: 22px; background: #B5694A !important; }
-.bar-4 { height: 40px; background: #4F6F52 !important; }
-.hero-check { color: var(--primary); margin-left: auto; }
+.hero-art { border: 1px solid var(--border); border-radius: var(--r); background: var(--card); padding: 18px 18px 10px; box-shadow: 0 18px 44px -22px var(--shadow-pop); overflow: hidden; }
+.hero-desk { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; color: var(--ink); }
+.hero-legend { list-style: none; margin: 6px 0 0; padding: 10px 4px 4px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--muted); }
+.hero-legend li { display: flex; align-items: center; gap: 7px; }
+.hero-legend .ic { width: 15px; height: 15px; color: var(--primary); }
 .tools-sec { padding: 64px 0; }
 .sec-head { margin-bottom: 34px; }
 .sec-head h2 { margin-bottom: 8px; letter-spacing: -.015em; }
@@ -30,15 +24,16 @@
 .tool-card:hover { border-color: var(--primary); box-shadow: 0 14px 34px -18px var(--shadow-pop); transform: translateY(-2px); }
 .tool-head { display: flex; align-items: center; gap: 14px; }
 .tool-head h3 { font-size: 19px; margin: 0; }
-.tool-ico { width: 44px; height: 44px; }
+.tool-ico { width: 44px; height: 44px; border-radius: 10px; background: var(--primary-tint); color: var(--primary); display: flex; align-items: center; justify-content: center; flex: none; }
 .tool-card p { font-size: 15px; color: var(--muted); }
 .tool-card-go { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--primary); display: flex; align-items: center; gap: 7px; }
 .how-sec { padding: 26px 0 72px; }
-.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.how-item { padding: 0 28px 0 0; }
-.how-item + .how-item { padding: 0 28px; border-left: 1px solid var(--border); }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
+.how-grid::before { content: ''; position: absolute; left: 0; right: 0; top: 18px; height: 1px; background: var(--border); }
+.how-item { position: relative; padding: 0 28px 0 0; }
+.how-item + .how-item { padding: 0 28px; }
 .how-item h3 { margin: 0 0 6px; }
-.how-num { font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--accent); line-height: 1; margin-bottom: 10px; display: block; }
+.how-num { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 37px; height: 37px; border-radius: 50%; background: var(--card); border: 1px solid var(--accent); font-family: 'Fraunces', serif; font-size: 15px; font-weight: 600; color: var(--accent); line-height: 1; margin-bottom: 14px; }
 .how-item p { font-size: 15px; color: var(--muted); }
 .foot { border-top: 1px solid var(--border); padding: 26px 0 40px; font-size: 13.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 /* Inline and footer links keep their visual size but get a 40px-tall hit area. */
@@ -53,6 +48,12 @@
 .hero-grid > *:nth-child(2) { animation-delay: .12s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .hero-grid > * { animation: none; } }
+
+/* Sections reveal once on scroll (observer lives in theme.js). Without JS the
+   `js` class never lands and content is simply visible. */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
 /* Pricing selection and payment instructions */
 .bundles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; margin: 30px 0 14px; align-items: stretch; }
@@ -101,6 +102,11 @@
 /* App layout */
 .shell { display: grid; grid-template-columns: 250px 1fr; min-height: calc(100vh - 59px); }
 .side { border-right: 1px solid var(--border); padding: 22px 16px; background: var(--card); align-self: start; }
+/* Notebook spine: short ruler ticks just inside the sidebar's right edge (column layout only). */
+@media (min-width: 921px) {
+  .side { position: relative; padding-right: 26px; }
+  .side::after { content: ''; position: absolute; top: 0; bottom: 0; right: 7px; width: 7px; background: repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px 14px) right / 7px 14px repeat-y; opacity: .8; pointer-events: none; }
+}
 .side-user { padding: 0 8px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
 .side-user b { display: block; font-family: 'Fraunces', serif; font-size: 19px; }
 .side-user .muted { font-size: 13px; }
@@ -173,7 +179,9 @@
 /* Money tracker */
 .mt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 22px; align-items: start; }
 .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
-.stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 16px 18px; }
+/* Receipt edge: a row of paper "teeth" along the top of each stat card. */
+.stat { position: relative; background: var(--card); border: 1px solid var(--border); border-bottom: none; border-radius: 0 0 var(--r) var(--r); padding: 22px 18px 16px; }
+.stat::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 8px; background: radial-gradient(circle at 8px 0, transparent 6px, var(--card) 7px) repeat-x; background-size: 16px 8px; filter: drop-shadow(0 -1px 0 var(--border)); }
 .stat .lbl { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 .stat .val { font-family: 'Fraunces', serif; font-size: clamp(17px, 1.1vw + 8px, 23px); font-weight: 700; white-space: nowrap; }
 .stat .val.in { color: var(--primary); }
@@ -266,7 +274,9 @@
   .tools-grid .tool-card:first-child { grid-row: auto; }
   .tools-grid .tool-card:nth-child(2), .tools-grid .tool-card:nth-child(3) { grid-column: auto; }
   .how-grid { grid-template-columns: 1fr; gap: 22px; }
-  .how-item, .how-item + .how-item { padding: 0; border-left: none; }
+  .how-grid::before { left: 18px; right: auto; top: 18px; bottom: 60px; width: 1px; height: auto; }
+  .how-item, .how-item + .how-item { padding: 0 0 0 54px; border-left: none; }
+  .how-num { position: absolute; left: 0; top: 0; margin: 0; }
   .bundles { grid-template-columns: 1fr; max-width: 460px; }
   .singles { grid-template-columns: 1fr; }
   .co-grid, .admin-field-row { grid-template-columns: 1fr; }
