@@ -36,9 +36,9 @@
     return true;
   }
 
-  function stat(label, value, className) {
+  function stat(label, value, className, signed) {
     const node = U.el('div', 'stat');
-    U.add(node, U.el('div', 'lbl', label), U.el('div', 'val ' + className, U.rp(value)));
+    U.add(node, U.el('div', 'lbl', label), U.el('div', 'val ' + className, signed ? U.signedRp(value) : U.rp(value)));
     return node;
   }
 
@@ -104,9 +104,17 @@
     const chartTitle = svgNode('title', {});
     chartTitle.textContent = 'Grafik pengeluaran per kategori';
     donut.append(chartTitle);
-    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 48, fill: '#EAE3D2' }));
+    /* Base ring and hole take theme colours so the chart is not a cream disc in dark mode. */
+    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 48, fill: 'var(--tint)' }));
+    if (entries.length === 1) {
+      /* A single category is 100% of the ring: one arc cannot span a full turn, so draw it as a circle. */
+      const full = svgNode('circle', { cx: 60, cy: 60, r: 48, fill: COLORS[entries[0][0]] });
+      full.append(svgNode('title', {}));
+      full.lastChild.textContent = entries[0][0] + ': ' + U.rp(entries[0][1]);
+      donut.append(full);
+    }
     let angle = -90;
-    entries.forEach(function (pair) {
+    entries.slice(1).forEach(function (pair) {
       const fraction = pair[1] / total;
       const endAngle = angle + fraction * 360;
       const startX = 60 + 48 * Math.cos(angle * Math.PI / 180);
@@ -120,11 +128,12 @@
       donut.append(slice);
       angle = endAngle;
     });
-    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 30, fill: '#FBF8F1' }));
-    const centerLabel = svgNode('text', { x: 60, y: 58, 'text-anchor': 'middle', class: 'donut-label' });
+    donut.append(svgNode('circle', { cx: 60, cy: 60, r: 34, fill: 'var(--card)' }));
+    const centerLabel = svgNode('text', { x: 60, y: 57, 'text-anchor': 'middle', class: 'donut-label' });
     centerLabel.textContent = 'total';
-    const centerValue = svgNode('text', { x: 60, y: 72, 'text-anchor': 'middle', class: 'donut-center' });
-    centerValue.textContent = U.rp(total);
+    /* Large totals get a compact form so the figure stays inside the ring hole. */
+    const centerValue = svgNode('text', { x: 60, y: 71, 'text-anchor': 'middle', class: 'donut-center' });
+    centerValue.textContent = total >= 100000000 ? U.rp(Math.round(total / 1000000)) + ' jt' : U.rp(total);
     U.add(donut, centerLabel, centerValue);
     const legend = U.el('div', 'legend');
     entries.forEach(function (pair) {
@@ -140,7 +149,7 @@
     const income = transactions.reduce(function (sum, item) { return sum + (item.type === 'in' ? item.amount : 0); }, 0);
     const expense = transactions.reduce(function (sum, item) { return sum + (item.type === 'out' ? item.amount : 0); }, 0);
     document.getElementById('stats').replaceChildren(
-      stat('Saldo', income - expense, ''),
+      stat('Saldo', income - expense, '', true),
       stat('Uang masuk', income, 'in'),
       stat('Uang keluar', expense, 'out')
     );
@@ -173,7 +182,10 @@
     transactions.push(record);
     if (save()) {
       error.hidden = true;
+      /* Keep Jenis and Kategori: people usually log several entries of the same kind in a row. */
       form.reset();
+      document.getElementById('tx-type').value = type;
+      document.getElementById('tx-category').value = category;
       document.getElementById('tx-title').focus();
       render();
       U.toast('Catatan ditambahkan.');

@@ -80,6 +80,9 @@
       document.querySelectorAll('[data-admin-only]').forEach(function (node) {
         node.hidden = access.role !== 'admin';
       });
+      /* On narrow screens the sidebar links scroll sideways; bring the current page's link into view. */
+      const current = document.querySelector('.side-nav .side-btn[aria-current="page"]');
+      if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       if (options.admin && access.role !== 'admin') {
         accessError('Halaman khusus admin', 'Akunmu masuk sebagai mahasiswa. Hanya akun dengan peran admin di database yang dapat mengelola materi dan pembayaran.');
         return null;
@@ -91,10 +94,12 @@
       const profile = await client.from('profiles').select('username').eq('id', user.id).maybeSingle();
       const logout = document.getElementById('logout-button');
       if (logout) logout.addEventListener('click', async function () {
+        /* Not `once`: a failed sign-out must leave the button live so the user can retry. */
+        if (logout.disabled) return;
         logout.disabled = true;
         try { await signOut(); }
         catch (error) { logout.disabled = false; if (U) U.toast(error.message); }
-      }, { once: true });
+      });
       return { user, access, username: profile.data ? profile.data.username : user.email.split('@')[0] };
     } catch (error) {
       setGate('blocked');

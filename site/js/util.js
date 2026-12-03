@@ -41,6 +41,10 @@
     return 'Rp' + Math.round(amount).toLocaleString('id-ID');
   }
 
+  function signedRp(amount) {
+    return (Math.round(amount) < 0 ? '−' : '') + rp(Math.abs(amount));
+  }
+
   function validDate(value) {
     if (typeof value !== 'string') return false;
     const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -48,6 +52,8 @@
     const year = Number(parts[1]);
     const month = Number(parts[2]);
     const day = Number(parts[3]);
+    /* Date treats years below 100 as 19xx, so 0099 would otherwise compare equal to 1999. */
+    if (year < 1000) return false;
     const date = new Date(year, month - 1, day);
     return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
   }
@@ -156,7 +162,7 @@
   }
 
   window.SY = Object.freeze({
-    el: el, add: add, icon: icon, rp: rp, validDate: validDate, formatDate: formatDate,
+    el: el, add: add, icon: icon, rp: rp, signedRp: signedRp, validDate: validDate, formatDate: formatDate,
     dayLabel: dayLabel, localIso: localIso, offsetDate: offsetDate, textInput: textInput,
     amountInput: amountInput, uniqueId: uniqueId, isRecord: isRecord, loadList: loadList,
     saveList: saveList, toast: toast, emptyState: emptyState, fetchJson: fetchJson,
