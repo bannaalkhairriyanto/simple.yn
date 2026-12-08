@@ -14,7 +14,7 @@
   <symbol id="pen" viewBox="0 0 24 24"><path d="M14 5.5 18.5 10 8 20.5l-4.5.5.5-4.5z"/><path d="m12.5 7 4.5 4.5"/></symbol>
   <symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.6 12.4a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></symbol>
   <!-- Illustrations (thicker ink lines, palette via CSS variables). -->
-  <symbol id="desk" viewBox="20 0 440 330">
+  <symbol id="desk" viewBox="16 66 456 246">
     <rect x="0" y="262" width="480" height="98" fill="var(--tint)"/>
     <path d="M0 262h480" stroke="var(--border)" stroke-width="2"/>
     <g transform="translate(300 150)">
@@ -26,8 +26,8 @@
     <g transform="translate(40 96)">
       <rect x="0" y="0" width="164" height="166" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>
       <path d="M0 36h164" stroke="var(--ink)" stroke-width="2.5"/>
-      <path d="M0 8a8 8 0 0 1 8-8h148a8 8 0 0 1 8 8v28H0z" fill="var(--primary-tint)"/>
-      <path d="M0 36h164M0 8a8 8 0 0 1 8-8h148a8 8 0 0 1 8 8v28H0z" stroke="var(--ink)" stroke-width="2.5"/>
+      <path d="M0 8a8 8 0 0 1 8-8h148a8 8 0 0 1 8 8v28H0z" fill="var(--primary)" opacity=".3"/>
+      <path d="M0 36h164M0 8a8 8 0 0 1 8-8h148a8 8 0 0 1 8 8v28H0z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
       <path d="M18 18h56" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
       <g stroke="var(--ink)" stroke-width="2.5" fill="none">
         <rect x="18" y="54" width="14" height="14" rx="3"/><rect x="18" y="84" width="14" height="14" rx="3"/>

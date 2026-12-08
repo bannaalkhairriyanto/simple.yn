@@ -25,6 +25,7 @@ Catatan Money Tracker dan Study Planner tetap disimpan hanya di perangkat penggu
 - **Ilustrasi** (meja belajar di beranda, dompet dan planner di kondisi kosong) digambar sebagai SVG di `site/img/icons.svg` dan mewarisi warna tema, jadi ikut berubah di tema gelap. Seluruhnya vektor, tanpa gambar raster, tanpa pustaka tambahan (sprite ikon ± 6 KB).
 - **Gulir halus:** bagian "Tiga alat" dan "Cara kerja" muncul perlahan saat digulir (satu `IntersectionObserver` di `theme.js`). Nonaktif bila pengguna memilih *reduce motion* atau JavaScript mati; isi selalu terlihat.
 - **"Cara kerja"** berbentuk garis waktu: horizontal di layar lebar, vertikal di layar sempit.
+- **Latar kertas titik-titik** di belakang hero beranda dan kartu login (CSS murni, memudar ke tepi); frasa "satu tempat" di judul diberi sapuan stabilo; kartu Money Tracker di beranda memakai ilustrasi dompet; paket "Plus" di halaman harga diberi latar hijau lembut dan harga berwarna utama.
 - **Kartu ringkasan Money Tracker** memakai tepi "struk" bergerigi; **sidebar** aplikasi memiliki tanda tepi buku catatan di sisi kanannya (hanya layar lebar).
 
 ## Struktur

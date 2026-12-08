@@ -122,7 +122,8 @@ button, select { cursor: pointer; }
 .form-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
 .form-err { font-size: 13.5px; color: var(--accent-dark); background: var(--tint-danger); border: 1px solid var(--border-danger); border-radius: var(--rs); padding: 9px 12px; margin: 10px 0 0; }
 .empty { border: 1px dashed var(--border); border-radius: var(--rs); padding: 24px; color: var(--muted); background: var(--card); }
-.auth-wrap { min-height: calc(100vh - 130px); display: flex; align-items: center; justify-content: center; padding: 48px 20px; }
+.auth-wrap { min-height: calc(100vh - 130px); display: flex; align-items: center; justify-content: center; padding: 48px 20px; position: relative; isolation: isolate; }
+.auth-wrap::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, var(--border) 1.2px, transparent 1.6px) 0 0 / 22px 22px; mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 30%, transparent); -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 30%, transparent); pointer-events: none; }
 .auth-card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 34px 30px; box-shadow: 0 24px 60px -30px var(--shadow-pop); }
 .auth-card h1 { font-size: 30px; margin-bottom: 6px; letter-spacing: -.02em; line-height: 1.1; }
 .auth-card > p { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
