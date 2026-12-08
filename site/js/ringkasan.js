@@ -48,7 +48,7 @@
     });
     grouped.forEach(function (group) { group.entries.sort(function (a, b) { return a.week - b.week || a.id.localeCompare(b.id); }); });
     if (grouped.length === 0) {
-      root.replaceChildren(U.emptyState('Tidak ada materi yang cocok.', 'Coba kata kunci lain atau hapus pencarian untuk melihat semua kursus.'));
+      root.replaceChildren(U.emptyState('Tidak ada materi yang cocok.', 'Coba kata kunci lain atau hapus pencarian untuk melihat semua kursus.', 'books'));
     } else {
       root.replaceChildren(...grouped.map(function (group) { return courseBlock(group, group.entries); }));
     }
@@ -74,7 +74,7 @@
       root.prepend(U.emptyState('Belum punya akses penuh?', 'Daftar materi dapat kamu lihat. Materi minggu pertama tersedia sebagai pratinjau; sisanya memerlukan pembelian yang sudah dikonfirmasi.'));
     }
     if (summaries.length === 0) {
-      root.replaceChildren(U.emptyState('Belum ada ringkasan.', 'Pengelola belum menambahkan ringkasan materi.'));
+      root.replaceChildren(U.emptyState('Belum ada ringkasan.', 'Pengelola belum menambahkan ringkasan materi.', 'books'));
     } else {
       render();
     }

@@ -20,9 +20,31 @@ main:has(.hero) { overflow-x: clip; }
 .sec-head h2 { margin-bottom: 8px; letter-spacing: -.015em; }
 .sec-head p { color: var(--muted); max-width: 56ch; }
 .tools-grid { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 18px; }
-.tools-grid .tool-card:first-child { grid-row: 1 / 3; padding: 30px 28px; gap: 16px; justify-content: flex-end; background: linear-gradient(180deg, var(--tint), var(--card) 55%); }
+.tools-grid .tool-card:first-child { grid-row: 1 / 3; padding: 30px 28px; gap: 16px; justify-content: center; }
+.tools-grid .tool-card:first-child:has(.tool-art) { justify-content: flex-end; background: linear-gradient(180deg, var(--tint), var(--card) 55%); }
+.tool-head { flex-wrap: wrap; }
+.tool-head .badge { white-space: nowrap; }
 .tool-art { width: min(150px, 40%); height: auto; aspect-ratio: 1; color: var(--ink); margin: 0 0 auto auto; transform: rotate(-4deg); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
 .tool-card:hover .tool-art { transform: rotate(0) translateY(-3px); }
+.tool-card { position: relative; overflow: hidden; }
+.tool-art-sm { position: absolute; top: 14px; right: 14px; width: 74px; margin: 0; opacity: .9; transform: rotate(6deg); }
+.tool-card:has(.tool-art-sm) .tool-head, .tool-card:has(.tool-art-sm) p { padding-right: 76px; }
+/* Desk props: the pencil settles in, coins drop once, then a slow idle bob. */
+.hero-desk .prop { transform-box: fill-box; transform-origin: center; }
+.prop-pencil { animation: pencil-in .9s .5s cubic-bezier(.2, .7, .2, 1) both; }
+.prop-coin { animation: coin-drop .7s .75s cubic-bezier(.16, 1, .3, 1) both, coin-bob 4s 1.6s ease-in-out infinite; }
+.prop-coin-2 { animation-delay: .9s, 2.2s; }
+@keyframes pencil-in { from { opacity: 0; transform: translateX(-26px) rotate(-6deg); } }
+@keyframes coin-drop { from { opacity: 0; transform: translateY(-30px); } }
+@keyframes coin-bob { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .hero-desk .prop { animation: none; } }
+/* Finishing a task gives the checkbox a small pop; new list rows slide in. */
+.t-check:checked { animation: check-pop .35s cubic-bezier(.16, 1, .3, 1); }
+@keyframes check-pop { 40% { transform: scale(1.25); } }
+.t-row, .tx { animation: row-in .35s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes row-in { from { opacity: 0; transform: translateY(6px); } }
+.empty-ill { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .t-check:checked, .t-row, .tx, .empty-ill { animation: none; } }
 .tools-grid .tool-card:first-child .tool-card-go { margin-top: 0; }
 .tools-grid .tool-card:first-child .tool-head h3 { font-size: 24px; }
 .tools-grid .tool-card:first-child p { font-size: 16.5px; max-width: 42ch; }

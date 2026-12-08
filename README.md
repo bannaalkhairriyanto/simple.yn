@@ -26,6 +26,9 @@ Catatan Money Tracker dan Study Planner tetap disimpan hanya di perangkat penggu
 - **Gulir halus:** bagian "Tiga alat" dan "Cara kerja" muncul perlahan saat digulir (satu `IntersectionObserver` di `theme.js`). Nonaktif bila pengguna memilih *reduce motion* atau JavaScript mati; isi selalu terlihat.
 - **"Cara kerja"** berbentuk garis waktu: horizontal di layar lebar, vertikal di layar sempit.
 - **Latar kertas titik-titik** di belakang hero beranda dan kartu login (CSS murni, memudar ke tepi); frasa "satu tempat" di judul diberi sapuan stabilo; kartu Money Tracker di beranda memakai ilustrasi dompet; paket "Plus" di halaman harga diberi latar hijau lembut dan harga berwarna utama.
+- **Animasi kecil:** di hero, pensil bergeser masuk dan dua koin jatuh lalu bergoyang pelan; kartu "Ringkasan Materi" dan "Study Planner" di beranda memakai ilustrasi tumpukan buku dan planner. Centang tugas memberi efek "pop", baris baru meluncur masuk. Semua animasi mati bila *reduce motion* aktif.
+- **Tombol navigasi saat sudah masuk:** di halaman publik (beranda, harga, privasi, syarat, 404), tombol "Masuk" berubah menjadi "Ke dashboard" jika browser masih menyimpan sesi Supabase, agar pengguna tidak mengira dirinya keluar. Ini hanya tampilan; halaman `/app/` tetap memeriksa sesi ke server.
+- **Mata kuliah di Study Planner** bisa diketik bebas (maks. 60 karakter) dengan saran dari daftar bawaan dan mata kuliah yang pernah dipakai. Penulisan huruf besar/kecil yang berbeda disatukan ke ejaan yang sudah ada. Tugas lama tetap terbaca.
 - **Kartu ringkasan Money Tracker** memakai tepi "struk" bergerigi; **sidebar** aplikasi memiliki tanda tepi buku catatan di sisi kanannya (hanya layar lebar).
 
 ## Struktur

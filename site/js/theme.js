@@ -42,6 +42,23 @@
     });
   });
 
+  /* Public pages do not load Supabase. If a stored session exists, the nav's
+     "Masuk" link becomes a way back to the dashboard so a signed-in user is not
+     told to sign in again. Cosmetic only: /app/ pages still check the session. */
+  document.addEventListener('DOMContentLoaded', function () {
+    const link = document.querySelector('.nav-right a[href="/login.html"]');
+    if (!link) return;
+    let signedIn = false;
+    try {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        if (/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i) || '')) { signedIn = true; break; }
+      }
+    } catch (error) { return; }
+    if (!signedIn) return;
+    link.textContent = 'Ke dashboard';
+    link.href = '/app/';
+  });
+
   /* Sections rise once as they scroll into view. Content stays visible when
      the observer is missing or the user prefers reduced motion. */
   document.addEventListener('DOMContentLoaded', function () {

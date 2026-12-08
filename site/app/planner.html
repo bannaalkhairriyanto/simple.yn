@@ -33,7 +33,7 @@
           <h2 id="task-form-title">Tambah tugas</h2>
           <form id="task-form" aria-labelledby="task-form-title" novalidate>
             <div class="field"><label for="task-title">Kegiatan</label><input id="task-title" type="text" maxlength="100" required placeholder="mis. Kerjakan soal Statistika hal. 42" autocomplete="off"></div>
-            <div class="field"><label for="task-course">Mata kuliah</label><select id="task-course" required><option>Statistika</option><option>Pengantar Akuntansi</option><option>Pemasaran</option><option>Ekonomi Mikro</option><option>Lainnya</option></select></div>
+            <div class="field"><label for="task-course">Mata kuliah</label><input id="task-course" type="text" maxlength="60" required list="course-list" placeholder="Ketik atau pilih, mis. Statistika" autocomplete="off" aria-describedby="course-note"><datalist id="course-list"></datalist><p class="form-note" id="course-note">Ketik nama mata kuliahmu sendiri, atau pilih dari saran.</p></div>
             <div class="field"><label for="task-date">Tenggat</label><input id="task-date" type="date" required min="2000-01-01" max="9999-12-31"></div>
             <button class="btn btn-primary btn-block" type="submit"><svg class="ic" aria-hidden="true"><use href="/img/icons.svg#plus"></use></svg>Tambah tugas</button>
             <p class="form-err" id="task-error" role="alert" hidden></p>

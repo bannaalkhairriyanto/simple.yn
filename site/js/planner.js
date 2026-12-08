@@ -5,7 +5,7 @@
   const U = window.SY;
   if (!U || !userId) return;
   const STORAGE_KEY = 'simpleyn.planner.v1.' + userId;
-  const COURSES = ['Statistika', 'Pengantar Akuntansi', 'Pemasaran', 'Ekonomi Mikro', 'Lainnya'];
+  const SUGGESTED = ['Statistika', 'Pengantar Akuntansi', 'Pemasaran', 'Ekonomi Mikro'];
   const DAY_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
   let tasks = U.loadList(STORAGE_KEY, validTask);
   const today = U.localIso(new Date());
@@ -15,15 +15,46 @@
   function validTask(item) {
     if (!U.isRecord(item) || typeof item.id !== 'string' || item.id.length < 1 || item.id.length > 100) return null;
     const title = U.textInput(item.title, true);
-    if (!title || !COURSES.includes(item.course) || !U.validDate(item.date) || typeof item.done !== 'boolean') return null;
+    const course = courseInput(item.course);
+    if (!title || !course || !U.validDate(item.date) || typeof item.done !== 'boolean') return null;
     return {
       id: item.id,
       title: title,
-      course: item.course,
+      course: course,
       date: item.date,
       done: item.done,
       created: Number.isSafeInteger(item.created) && item.created >= 0 ? item.created : 0
     };
+  }
+
+  function courseInput(value) {
+    const text = U.textInput(value, true);
+    if (!text || text.length > 60) return null;
+    return text.replace(/\s+/g, ' ');
+  }
+
+  /* Suggestions: the defaults plus every course the user already typed. */
+  function renderCourses() {
+    const seen = new Map();
+    SUGGESTED.concat(tasks.map(function (task) { return task.course; })).forEach(function (name) {
+      const key = name.toLocaleLowerCase('id');
+      if (!seen.has(key)) seen.set(key, name);
+    });
+    const options = Array.from(seen.values()).map(function (name) {
+      const option = U.el('option');
+      option.value = name;
+      return option;
+    });
+    document.getElementById('course-list').replaceChildren(...options);
+  }
+
+  /* Reuse the existing spelling when the user types a known course in a different case. */
+  function canonicalCourse(name) {
+    const key = name.toLocaleLowerCase('id');
+    const match = SUGGESTED.concat(tasks.map(function (task) { return task.course; })).find(function (item) {
+      return item.toLocaleLowerCase('id') === key;
+    });
+    return match || name;
   }
 
   function save(previous) {
@@ -116,17 +147,19 @@
     document.getElementById('planner-status').textContent = tasks.length === 0 ? 'Mulai dengan satu tugas kecil. Kamu pasti bisa.' : open.length + ' tugas belum selesai' + (late ? ', ' + late + ' sudah lewat tenggat' : '') + '. Ayo dimulai dari yang paling dekat tenggatnya.';
     document.getElementById('task-count').textContent = tasks.length + ' tugas';
     clearButton.hidden = tasks.length === 0;
+    renderCourses();
   }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     const error = document.getElementById('task-error');
     const title = U.textInput(document.getElementById('task-title').value, true);
-    const course = document.getElementById('task-course').value;
+    const typed = courseInput(document.getElementById('task-course').value);
+    const course = typed ? canonicalCourse(typed) : null;
     const date = document.getElementById('task-date').value;
     let message = '';
     if (!title) message = 'Isi kegiatan dulu ya, maksimal 100 karakter.';
-    else if (!COURSES.includes(course)) message = 'Pilih mata kuliah yang tersedia.';
+    else if (!course) message = 'Isi nama mata kuliah, maksimal 60 karakter.';
     else if (!U.validDate(date)) message = 'Pilih tanggal tenggat yang benar.';
     if (message) {
       error.textContent = message;
@@ -139,6 +172,7 @@
     if (save(previous)) {
       error.hidden = true;
       form.reset();
+      document.getElementById('task-course').value = course;
       document.getElementById('task-date').value = U.offsetDate(3);
       document.getElementById('task-title').focus();
       render();
